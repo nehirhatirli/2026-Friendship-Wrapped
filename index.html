@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Nehir ve Lara - 2026 Friendship Wrapped</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #0a0a0f;
+      color: #fff;
+      user-select: none;
+    }
+    .font-serif-italic { font-family: 'Instrument Serif', serif; font-style: italic; }
+
+    /* Story Wrapper */
+    .story-shell {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      max-width: 480px;
+      margin: 0 auto;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.65);
+    }
+
+    /* Slides */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4.5rem 1.75rem 5rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.97) translateY(10px);
+      transition: opacity 0.45s cubic-bezier(.22,1,.36,1), transform 0.45s cubic-bezier(.22,1,.36,1);
+    }
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Slide Backgrounds: Wrapped-style balanced edge glow with crisp dark center */
+    .bg-s1 {
+      background:
+        radial-gradient(ellipse 90% 45% at 50% -10%, rgba(29, 185, 84, 0.32) 0%, transparent 70%),
+        radial-gradient(ellipse 80% 40% at 50% 110%, rgba(29, 185, 84, 0.18) 0%, transparent 65%),
+        #09090d;
+    }
+    .bg-s2 {
+      background:
+        radial-gradient(ellipse 90% 45% at 50% -10%, rgba(255, 77, 141, 0.30) 0%, transparent 70%),
+        radial-gradient(ellipse 80% 40% at 50% 110%, rgba(255, 77, 141, 0.18) 0%, transparent 65%),
+        #0b090e;
+    }
+    .bg-s3 {
+      background:
+        radial-gradient(ellipse 90% 45% at 50% -10%, rgba(99, 102, 241, 0.34) 0%, transparent 70%),
+        radial-gradient(ellipse 80% 40% at 50% 110%, rgba(129, 140, 248, 0.18) 0%, transparent 65%),
+        #090910;
+    }
+    .bg-s4 {
+      background:
+        radial-gradient(ellipse 90% 45% at 50% -10%, rgba(245, 158, 11, 0.28) 0%, transparent 70%),
+        radial-gradient(ellipse 80% 40% at 50% 110%, rgba(245, 158, 11, 0.16) 0%, transparent 65%),
+        #0c0a08;
+    }
+    .bg-s5 { background: linear-gradient(155deg, #fff5eb 0%, #fde2d4 52%, #f8d5d8 100%); color: #3b2322; }
+    .bg-s6 { background: linear-gradient(160deg, #fce7f3 0%, #fff1e6 55%, #f5ebe0 100%); color: #3b2322; }
+
+    /* Hide harsh floating blobs so text contrast stays crisp */
+    .glow-blob { display: none; }
+
+    /* Progress Bars */
+    .progress-bar-track {
+      height: 3px;
+      flex: 1;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.24);
+      overflow: hidden;
+    }
+    .pastel-mode .progress-bar-track { background: rgba(59,35,34,0.16); }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: #fff;
+      transition: width linear;
+    }
+    .pastel-mode .progress-bar-fill { background: #3b2322; }
+
+    /* Equalizer Animation */
+    .eq-bar {
+      width: 2.5px;
+      border-radius: 999px;
+      background: currentColor;
+      height: 10px;
+      transform-origin: bottom;
+      animation: eqBounce 0.9s infinite ease-in-out alternate;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; height: 14px; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; height: 8px; }
+    .paused .eq-bar { animation: none; height: 4px; }
+    @keyframes eqBounce {
+      0% { transform: scaleY(0.3); }
+      100% { transform: scaleY(1); }
+    }
+
+    /* Tap Zones */
+    .tap-zone-left { position: absolute; top: 64px; bottom: 72px; left: 0; width: 32%; z-index: 20; }
+    .tap-zone-right { position: absolute; top: 64px; bottom: 72px; right: 0; width: 68%; z-index: 20; }
+
+    /* Interactive elements on pastel slides */
+    .glass-dark {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(12px);
+    }
+    .glass-pastel {
+      background: rgba(255,255,255,0.62);
+      border: 1px solid rgba(59,35,34,0.09);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body>
+  <div id="storyShell" class="story-shell">
+    <!-- Top Controls -->
+    <div class="absolute top-0 left-0 right-0 z-30 px-4 pt-4">
+      <div id="progressContainer" class="flex gap-1.5 mb-3"></div>
+      <div class="flex items-center justify-between gap-2">
+        <button id="audioToggleBtn" class="flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-semibold glass-dark transition-all active:scale-95">
+          <span id="eqIcon" class="flex items-end gap-[2px] h-3 paused">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+          </span>
+          <span id="nowPlayingLabel" class="truncate max-w-[175px]">Sesi Aç</span>
+        </button>
+
+        <button id="autoToggleBtn" class="px-3 py-1.5 rounded-full text-[11px] font-semibold glass-dark transition-all active:scale-95">
+          Otomatik: Açık
+        </button>
+      </div>
+    </div>
+
+    <!-- Autoplay Fallback Overlay -->
+    <div id="startAudioBanner" class="hidden absolute bottom-20 left-1/2 -translate-x-1/2 z-40">
+      <button id="startAudioBtn" class="px-4 py-2 rounded-full bg-[#1db954] text-black text-xs font-extrabold shadow-lg active:scale-95 transition">
+        ♪ Sesi Aç / Başlat
+      </button>
+    </div>
+
+    <!-- Tap Zones -->
+    <div id="tapLeft" class="tap-zone-left"></div>
+    <div id="tapRight" class="tap-zone-right"></div>
+
+    <!-- SLIDE 1: INTRO -->
+    <section class="slide active bg-s1" data-audio="audio-die-trying" data-track="Die Trying – PND & Drake" data-pastel="false">
+      <div class="glow-blob"></div>
+      <div class="relative z-10 space-y-5">
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-[#1db954]/20 text-[#1db954] border border-[#1db954]/40">
+          2026 Özeti
+        </span>
+        <h1 class="text-4xl leading-[1.08] font-extrabold tracking-tight">
+          Nehir ve Lara - 2026 Friendship Wrapped
+        </h1>
+        <p class="text-base text-white/80 leading-relaxed max-w-xs">
+          Bir yıllık kahve, pizza, Terea ve terapi seanslarının resmi özeti.
+        </p>
+        <div class="pt-4 flex items-center gap-2 text-xs text-white/60">
+          <span>Geçmek için sağa dokun</span>
+          <span>→</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PLACES -->
+    <section class="slide bg-s2" data-audio="audio-hotline" data-track="Hotline Bling – Drake" data-pastel="false">
+      <div class="glow-blob"></div>
+      <div class="relative z-10 space-y-4">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-pink-300">Yılın Resmi Mekânları</p>
+        <h2 class="text-3xl font-extrabold leading-tight">Ayaklarımızın ezbere gittiği yerler</h2>
+
+        <div class="space-y-3 pt-2">
+          <div class="glass-dark rounded-2xl p-4">
+            <p class="text-[11px] uppercase tracking-wider text-pink-300 font-bold mb-1">#1 En Çok Gidilen Kafe</p>
+            <h3 class="text-lg font-bold">Caffetteria dell'Università</h3>
+            <p class="text-sm text-white/75 mt-1">Universitatın dili olsa da konuşsa.</p>
+          </div>
+
+          <div class="glass-dark rounded-2xl p-4">
+            <p class="text-[11px] uppercase tracking-wider text-pink-300 font-bold mb-1">#1 Favori Pizzacı</p>
+            <h3 class="text-lg font-bold">Fratelli Pumaro</h3>
+            <p class="text-sm text-white/75 mt-1">Fratelli Kardeşler, yani biz.</p>
+          </div>
+
+          <div class="glass-dark rounded-2xl p-4">
+            <p class="text-[11px] uppercase tracking-wider text-pink-300 font-bold mb-1">#1 Zorunlu Hangout</p>
+            <h3 class="text-lg font-bold">Centro BNL</h3>
+            <p class="text-sm text-white/75 mt-1">Aylık mecburi BNL gezisi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: STATS -->
+    <section class="slide bg-s3" data-audio="audio-yaniyoruz" data-track="Yanıyoruz – Burak King" data-pastel="false">
+      <div class="glow-blob"></div>
+      <div class="relative z-10 space-y-4">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-indigo-300">Yılın İstatistikleri</p>
+        <h2 class="text-3xl font-extrabold leading-tight">Sayılarla 2026</h2>
+
+        <div class="space-y-3 pt-2">
+          <div class="glass-dark rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-2xl font-extrabold text-indigo-300">%99</p>
+              <p class="text-sm font-bold">Terea Tüketim Seviyesi</p>
+              <p class="text-xs text-white/70">Dumanı hiç dinmeyen dostluk.</p>
+            </div>
+            <span class="text-2xl">💨</span>
+          </div>
+
+          <div class="glass-dark rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-2xl font-extrabold text-indigo-300">Sayamadık</p>
+              <p class="text-sm font-bold">Alışveriş Mesaisi</p>
+              <p class="text-xs text-white/70">'Sadece bakıp çıkacağız' yalanının 2026 rekoru.</p>
+            </div>
+            <span class="text-2xl">🛍️</span>
+          </div>
+
+          <div class="glass-dark rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-2xl font-extrabold text-indigo-300">Sınırsız</p>
+              <p class="text-sm font-bold">Terasta Sabahlama Mesaisi</p>
+              <p class="text-xs text-white/70">Geceyi sabaha bağlayan bitmeyen sohbetler.</p>
+            </div>
+            <span class="text-2xl">🌙</span>
+          </div>
+
+          <div class="glass-dark rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-2xl font-extrabold text-indigo-300">7/24</p>
+              <p class="text-sm font-bold">Kriz Anı Erişilebilirliği</p>
+              <p class="text-xs text-white/70">İyi günde de, en saçma krizde de tek arama uzakta.</p>
+            </div>
+            <span class="text-2xl">📞</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: SOUNDTRACK -->
+    <section class="slide bg-s4" data-audio="audio-candy" data-track="Candy – Paolo Nutini" data-pastel="false">
+      <div class="glow-blob"></div>
+      <div class="relative z-10 space-y-4">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">Ortak Soundtrack</p>
+        <h2 class="text-3xl font-extrabold leading-tight">2026'nın resmi çalma listesi</h2>
+
+        <div class="space-y-2.5 pt-1">
+          <div class="glass-dark rounded-xl p-3 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-amber-400/20 text-amber-300 font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
+            <div class="min-w-0">
+              <p class="text-sm font-bold truncate">Die Trying – PND & Drake</p>
+              <p class="text-xs text-white/70 truncate">amk türküsü</p>
+            </div>
+          </div>
+
+          <div class="glass-dark rounded-xl p-3 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-amber-400/20 text-amber-300 font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
+            <div class="min-w-0">
+              <p class="text-sm font-bold truncate">Yanıyoruz – Burak King</p>
+              <p class="text-xs text-white/70 truncate">birlikte ağladığımız o şarkı...</p>
+            </div>
+          </div>
+
+          <div class="glass-dark rounded-xl p-3 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-amber-400/20 text-amber-300 font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
+            <div class="min-w-0">
+              <p class="text-sm font-bold truncate">Hotline Bling – Drake</p>
+              <p class="text-xs text-white/70 truncate">dünyanın en iyi şarkısı</p>
+            </div>
+          </div>
+
+          <div class="glass-dark rounded-xl p-3 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-amber-400/20 text-amber-300 font-extrabold text-xs flex items-center justify-center shrink-0">4</span>
+            <div class="min-w-0">
+              <p class="text-sm font-bold truncate">Candy – Paolo Nutini</p>
+              <p class="text-xs text-white/70 truncate">bizzans</p>
+            </div>
+          </div>
+
+          <div class="glass-dark rounded-xl p-3 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-amber-400/20 text-amber-300 font-extrabold text-xs flex items-center justify-center shrink-0">5</span>
+            <div class="min-w-0">
+              <p class="text-sm font-bold truncate">Aşk Gitti Bizden – Tarkan</p>
+              <p class="text-xs text-white/70 truncate">ZATEEEEEEN</p>
+            </div>
+          </div>
+
+          <div class="glass-dark rounded-xl p-3 flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-amber-400/20 text-amber-300 font-extrabold text-xs flex items-center justify-center shrink-0">6</span>
+            <div class="min-w-0">
+              <p class="text-sm font-bold truncate">Instant Crush – Daft Punk</p>
+              <p class="text-xs text-white/70 truncate">yorumsuz</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: EMOTIONAL NOTE (PASTEL) -->
+    <section class="slide bg-s5" data-audio="audio-tarkan" data-track="Aşk Gitti Bizden – Tarkan" data-pastel="true">
+      <div class="relative z-10 space-y-5">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-[#8c5a58]">Şaka bir yana...</p>
+        <div class="glass-pastel rounded-3xl p-6 shadow-sm space-y-4">
+          <p class="text-[17px] leading-relaxed font-medium text-[#3b2322]">
+            Bunca kahvenin, pizzanın, alışverişin ve bitmeyen Terea'ların arasında asıl değişmeyen şey hep aynı: Ne olursa olsun yanımda olman ve o tertemiz, iyi kalpli halin.
+          </p>
+          <p class="text-[17px] leading-relaxed font-medium text-[#3b2322]">
+            İyi ki varsın. Ne olursa olsun ben her zaman, her konumda, her durumda senin yanındayım. Bunu bil yeter.
+          </p>
+          <div class="pt-2">
+            <p class="font-serif-italic text-4xl text-[#a44a55]">♡ Nehir</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: CLOSING (PASTEL) -->
+    <section class="slide bg-s6" data-audio="audio-daft-punk" data-track="Instant Crush – Daft Punk" data-pastel="true">
+      <div class="relative z-10 text-center space-y-6">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-[#8c5a58]">Final</p>
+        <h2 class="text-4xl font-extrabold leading-tight text-[#3b2322]">
+          Her şey için teşekkürler, Lara.
+        </h2>
+        <p class="text-base text-[#5a3b39] max-w-xs mx-auto leading-relaxed">
+          2027'de yine Via Giuseppe Baretti 25'te yan yana.
+        </p>
+        <div class="pt-2">
+          <button id="replayBtn" class="relative z-30 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3b2322] text-[#fff5eb] text-sm font-bold shadow-md active:scale-95 transition">
+            <span>↺</span>
+            <span>Tekrar İzle</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Hint -->
+    <div class="absolute bottom-5 left-0 right-0 z-20 text-center pointer-events-none px-4">
+      <p id="footerHint" class="text-[11px] font-medium text-white/60 transition-all duration-300">
+        ← Geri • İleri →
+      </p>
+    </div>
+  </div>
+
+  <!-- Local MP3 Audio Elements (GitHub Pages compatible clean filenames) -->
+  <audio id="audio-die-trying" src="die-trying.mp3" preload="auto" loop></audio>
+  <audio id="audio-hotline" src="hotline-bling.mp3" preload="auto" loop></audio>
+  <audio id="audio-yaniyoruz" src="yaniyoruz.mp3" preload="auto" loop></audio>
+  <audio id="audio-candy" src="candy.mp3" preload="auto" loop></audio>
+  <audio id="audio-tarkan" src="ask-gitti-bizden.mp3" preload="auto" loop></audio>
+  <audio id="audio-daft-punk" src="instant-crush.mp3" preload="auto" loop></audio>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const storyShell = document.getElementById('storyShell');
+    const progressContainer = document.getElementById('progressContainer');
+    const footerHint = document.getElementById('footerHint');
+    const audioToggleBtn = document.getElementById('audioToggleBtn');
+    const autoToggleBtn = document.getElementById('autoToggleBtn');
+    const eqIcon = document.getElementById('eqIcon');
+    const nowPlayingLabel = document.getElementById('nowPlayingLabel');
+    const startAudioBanner = document.getElementById('startAudioBanner');
+    const startAudioBtn = document.getElementById('startAudioBtn');
+    const replayBtn = document.getElementById('replayBtn');
+
+    const SLIDE_DURATION = 9500;
+    let currentIndex = 0;
+    let autoPlay = true;
+    let audioEnabled = true;
+    let autoTimer = null;
+    let activeAudio = null;
+
+    // Build progress bars
+    const fills = slides.map(() => {
+      const track = document.createElement('div');
+      track.className = 'progress-bar-track';
+      const fill = document.createElement('div');
+      fill.className = 'progress-bar-fill';
+      track.appendChild(fill);
+      progressContainer.appendChild(track);
+      return fill;
+    });
+
+    function updateProgressBars() {
+      fills.forEach((fill, idx) => {
+        fill.style.transition = 'none';
+        if (idx < currentIndex) {
+          fill.style.width = '100%';
+        } else if (idx > currentIndex) {
+          fill.style.width = '0%';
+        } else {
+          fill.style.width = '0%';
+          void fill.offsetWidth;
+          if (autoPlay && currentIndex < slides.length - 1) {
+            fill.style.transition = `width ${SLIDE_DURATION}ms linear`;
+            fill.style.width = '100%';
+          } else {
+            fill.style.width = '100%';
+          }
+        }
+      });
+    }
+
+    function scheduleAutoAdvance() {
+      clearTimeout(autoTimer);
+      if (autoPlay && currentIndex < slides.length - 1) {
+        autoTimer = setTimeout(() => {
+          goToSlide(currentIndex + 1);
+        }, SLIDE_DURATION);
+      }
+    }
+
+    function updateTopButtonTheme(isPastel) {
+      const darkCls = 'glass-dark';
+      const pastelCls = 'glass-pastel';
+      [audioToggleBtn, autoToggleBtn].forEach(btn => {
+        btn.classList.toggle(darkCls, !isPastel);
+        btn.classList.toggle(pastelCls, isPastel);
+        btn.style.color = isPastel ? '#3b2322' : '#ffffff';
+      });
+    }
+
+    function playSlideAudio(slide) {
+      const audioId = slide.dataset.audio;
+      const trackName = slide.dataset.track || 'Müzik';
+      const nextAudio = document.getElementById(audioId);
+
+      if (activeAudio && activeAudio !== nextAudio) {
+        activeAudio.pause();
+      }
+      activeAudio = nextAudio;
+
+      if (!audioEnabled || !activeAudio) {
+        eqIcon.classList.add('paused');
+        nowPlayingLabel.textContent = 'Sessiz';
+        return;
+      }
+
+      nowPlayingLabel.textContent = trackName;
+      activeAudio.currentTime = 0;
+      const playPromise = activeAudio.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          eqIcon.classList.remove('paused');
+          startAudioBanner.classList.add('hidden');
+        }).catch(() => {
+          eqIcon.classList.add('paused');
+          startAudioBanner.classList.remove('hidden');
+        });
+      }
+    }
+
+    function goToSlide(index) {
+      currentIndex = Math.max(0, Math.min(index, slides.length - 1));
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentIndex));
+
+      const currentSlide = slides[currentIndex];
+      const isPastel = currentSlide.dataset.pastel === 'true';
+      storyShell.classList.toggle('pastel-mode', isPastel);
+      updateTopButtonTheme(isPastel);
+
+      if (currentIndex === slides.length - 1) {
+        footerHint.textContent = 'İyi ki varsın Lara ♡';
+        footerHint.className = 'text-xl font-extrabold text-[#a44a55] tracking-tight transition-all duration-300';
+      } else {
+        footerHint.textContent = '← Geri • İleri →';
+        footerHint.className = isPastel
+          ? 'text-[11px] font-medium text-[#3b2322]/60 transition-all duration-300'
+          : 'text-[11px] font-medium text-white/60 transition-all duration-300';
+      }
+
+      updateProgressBars();
+      scheduleAutoAdvance();
+      playSlideAudio(currentSlide);
+    }
+
+    // Event Listeners
+    document.getElementById('tapLeft').addEventListener('click', () => goToSlide(currentIndex - 1));
+    document.getElementById('tapRight').addEventListener('click', () => {
+      if (currentIndex < slides.length - 1) goToSlide(currentIndex + 1);
+    });
+
+    replayBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      goToSlide(0);
+    });
+
+    audioToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      audioEnabled = !audioEnabled;
+      if (audioEnabled) {
+        playSlideAudio(slides[currentIndex]);
+      } else {
+        if (activeAudio) activeAudio.pause();
+        eqIcon.classList.add('paused');
+        nowPlayingLabel.textContent = 'Sessiz';
+      }
+    });
+
+    startAudioBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      audioEnabled = true;
+      startAudioBanner.classList.add('hidden');
+      playSlideAudio(slides[currentIndex]);
+    });
+
+    autoToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      autoPlay = !autoPlay;
+      autoToggleBtn.textContent = autoPlay ? 'Otomatik: Açık' : 'Otomatik: Kapalı';
+      updateProgressBars();
+      scheduleAutoAdvance();
+    });
+
+    // Keyboard navigation
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') goToSlide(currentIndex + 1);
+      if (e.key === 'ArrowLeft') goToSlide(currentIndex - 1);
+    });
+
+    // Initialize
+    goToSlide(0);
+  </script>
+</body>
+</html>
