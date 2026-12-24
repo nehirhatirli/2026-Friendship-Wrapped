@@ -150,7 +150,7 @@
         </button>
 
         <button id="autoToggleBtn" class="px-3 py-1.5 rounded-full text-[11px] font-semibold glass-dark transition-all active:scale-95">
-          Otomatik: Açık
+          Otomatik: Kapalı
         </button>
       </div>
     </div>
@@ -387,9 +387,9 @@
     const startAudioBtn = document.getElementById('startAudioBtn');
     const replayBtn = document.getElementById('replayBtn');
 
-    const SLIDE_DURATION = 9500;
+    const SLIDE_DURATION = 25000;
     let currentIndex = 0;
-    let autoPlay = true;
+    let autoPlay = false;
     let audioEnabled = true;
     let autoTimer = null;
     let activeAudio = null;
